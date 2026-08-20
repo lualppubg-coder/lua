@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  PLANO ALIMENTAR - LAÍS
+  Objetivo: ganho de peso gradual com prioridade para massa muscular
+  ============================================================
+  Este arquivo é a fonte de dados para um app/interface de
+  acompanhamento diário e semanal de refeições.
+
+  COMO USAR (resumo rápido, detalhado no final do arquivo):
+  - Cada <refeicao> tem um atributo "status" (false/true) que a
+    interface deve alterar quando o usuário marcar/desmarcar.
+  - O <progresso> de cada dia pode ser recalculado a partir da
+    contagem de refeições com status="true".
+  - As <mensagensMotivacionais> são organizadas por faixa de
+    progresso (25/50/75/100%) para a interface escolher uma
+    aleatoriamente ou em sequência.
+  ============================================================
+-->
+<planoAlimentar versao="1.0">
+
+    <!-- ============================================================
+         OBJETIVO GERAL DO PLANO
+         ============================================================ -->
+    <objetivo>
+        <descricao>Ganho de peso gradual com prioridade para massa muscular</descricao>
+        <refeicoesPorDia>4</refeicoesPorDia>
+    </objetivo>
+
+    <!-- ============================================================
+         META DIÁRIA DE PROTEÍNA
+         Valores aproximados, apenas como referência motivacional.
+         Não é necessário acertar exatamente todos os dias.
+         ============================================================ -->
+    <metaDiaria>
+        <proteina>
+            <metaAproximadaGramas>85</metaAproximadaGramas>
+            <faixaGramas min="80" max="90" />
+            <observacao>Meta aproximada. Não precisa ser exata todos os dias — o importante é a consistência.</observacao>
+            <distribuicaoPorRefeicao>
+                <refeicao nome="Café da manhã" faixaGramas="18-20" />
+                <refeicao nome="Almoço" faixaGramas="25" />
+                <refeicao nome="Lanche da tarde" faixaGramas="15-18" />
+                <refeicao nome="Jantar" faixaGramas="25" />
+            </distribuicaoPorRefeicao>
+        </proteina>
+    </metaDiaria>
+
+    <!-- ============================================================
+         SEMANA
+         Cada <dia> contém exatamente 4 refeições, na ordem:
+         Café da manhã, Almoço, Lanche da tarde, Jantar.
+         Cada <refeicao> tem status inicial "false" (não concluída).
+         A interface pode alterar o atributo status para "true"
+         quando a refeição for marcada como concluída.
+         ============================================================ -->
+    <semana>
+
+        <dia nome="Segunda-feira" id="segunda" proteinaAproximadaDia="~85 g">
+            <refeicoes>
+                <refeicao id="segunda-cafe" nome="Café da manhã" ordem="1" status="false">
+                    <alimentos>
+                        <alimento quantidade="2">Pães</alimento>
+                        <alimento quantidade="2">Ovos mexidos</alimento>
+                        <alimento quantidade="1 fatia">Queijo</alimento>
+                        <alimento>Banana</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>18-20</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="segunda-almoco" nome="Almoço" ordem="2" status="false">
+                    <alimentos>
+                        <alimento quantidade="4-5 colheres">Arroz</alimento>
+                        <alimento quantidade="½-1 concha">Feijão</alimento>
+                        <alimento quantidade="80 g">Frango</alimento>
+                        <alimento>Salada</alimento>
+                        <alimento>Azeite</alimento>
+                        <alimento>Laranja</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>25</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="segunda-lanche" nome="Lanche da tarde" ordem="3" status="false">
+                    <alimentos>
+                        <alimento quantidade="1">Pão</alimento>
+                        <alimento quantidade="2">Ovos</alimento>
+                        <alimento quantidade="1 fatia">Queijo</alimento>
+                        <alimento>Banana</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>15-18</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="segunda-jantar" nome="Jantar" ordem="4" status="false">
+                    <alimentos>
+                        <alimento>Arroz</alimento>
+                        <alimento>Feijão</alimento>
+                        <alimento quantidade="80 g">Carne moída</alimento>
+                        <alimento>Cenoura e tomate</alimento>
+                        <alimento>Fruta</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>25</proteinaEstimadaGramas>
+                </refeicao>
+            </refeicoes>
+            <progresso>
+                <refeicoesConcluidas>0</refeicoesConcluidas>
+                <totalRefeicoes>4</totalRefeicoes>
+                <porcentagem>0</porcentagem>
+            </progresso>
+        </dia>
+
+        <dia nome="Terça-feira" id="terca" proteinaAproximadaDia="~85 g">
+            <refeicoes>
+                <refeicao id="terca-cafe" nome="Café da manhã" ordem="1" status="false">
+                    <alimentos>
+                        <alimento quantidade="2">Pães</alimento>
+                        <alimento quantidade="2">Ovos</alimento>
+                        <alimento quantidade="1 fatia">Queijo</alimento>
+                        <alimento>Mamão</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>18-20</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="terca-almoco" nome="Almoço" ordem="2" status="false">
+                    <alimentos>
+                        <alimento>Arroz</alimento>
+                        <alimento>Feijão</alimento>
+                        <alimento quantidade="80 g">Carne bovina</alimento>
+                        <alimento>Salada</alimento>
+                        <alimento>Azeite</alimento>
+                        <alimento>Banana</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>25</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="terca-lanche" nome="Lanche da tarde" ordem="3" status="false">
+                    <alimentos>
+                        <alimento quantidade="média">Tapioca</alimento>
+                        <alimento quantidade="2">Ovos</alimento>
+                        <alimento quantidade="1 fatia">Queijo</alimento>
+                        <alimento>Maçã</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>15-18</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="terca-jantar" nome="Jantar" ordem="4" status="false">
+                    <alimentos>
+                        <alimento>Arroz</alimento>
+                        <alimento>Feijão</alimento>
+                        <alimento quantidade="80 g">Frango desfiado</alimento>
+                        <alimento>Legumes</alimento>
+                        <alimento>Fruta</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>25</proteinaEstimadaGramas>
+                </refeicao>
+            </refeicoes>
+            <progresso>
+                <refeicoesConcluidas>0</refeicoesConcluidas>
+                <totalRefeicoes>4</totalRefeicoes>
+                <porcentagem>0</porcentagem>
+            </progresso>
+        </dia>
+
+        <dia nome="Quarta-feira" id="quarta" proteinaAproximadaDia="~85-90 g">
+            <refeicoes>
+                <refeicao id="quarta-cafe" nome="Café da manhã" ordem="1" status="false">
+                    <alimentos>
+                        <alimento quantidade="2 fatias">Pão</alimento>
+                        <alimento quantidade="2">Ovos mexidos</alimento>
+                        <alimento quantidade="1 fatia">Queijo</alimento>
+                        <alimento>Banana</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>18-20</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="quarta-almoco" nome="Almoço" ordem="2" status="false">
+                    <alimentos>
+                        <alimento>Arroz</alimento>
+                        <alimento>Feijão</alimento>
+                        <alimento quantidade="80 g">Frango assado</alimento>
+                        <alimento>Salada</alimento>
+                        <alimento>Azeite</alimento>
+                        <alimento>Manga</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>25</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="quarta-lanche" nome="Lanche da tarde" ordem="3" status="false">
+                    <alimentos>
+                        <alimento quantidade="1">Pão</alimento>
+                        <alimento quantidade="50 g">Frango desfiado</alimento>
+                        <alimento quantidade="1 fatia">Queijo</alimento>
+                        <alimento>Fruta</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>15-18</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="quarta-jantar" nome="Jantar" ordem="4" status="false">
+                    <alimentos>
+                        <alimento>Macarrão</alimento>
+                        <alimento quantidade="80 g">Carne moída</alimento>
+                        <alimento>Legumes/salada</alimento>
+                        <alimento>Fruta</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>25</proteinaEstimadaGramas>
+                </refeicao>
+            </refeicoes>
+            <progresso>
+                <refeicoesConcluidas>0</refeicoesConcluidas>
+                <totalRefeicoes>4</totalRefeicoes>
+                <porcentagem>0</porcentagem>
+            </progresso>
+        </dia>
+
+        <dia nome="Quinta-feira" id="quinta" proteinaAproximadaDia="~85 g">
+            <refeicoes>
+                <refeicao id="quinta-cafe" nome="Café da manhã" ordem="1" status="false">
+                    <alimentos>
+                        <alimento>Tapioca</alimento>
+                        <alimento quantidade="2">Ovos</alimento>
+                        <alimento quantidade="1 fatia">Queijo</alimento>
+                        <alimento>Banana</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>18-20</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="quinta-almoco" nome="Almoço" ordem="2" status="false">
+                    <alimentos>
+                        <alimento>Arroz</alimento>
+                        <alimento>Feijão</alimento>
+                        <alimento quantidade="80 g">Carne moída</alimento>
+                        <alimento>Salada</alimento>
+                        <alimento>Azeite</alimento>
+                        <alimento>Laranja</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>25</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="quinta-lanche" nome="Lanche da tarde" ordem="3" status="false">
+                    <alimentos>
+                        <alimento quantidade="1">Pão</alimento>
+                        <alimento quantidade="2">Ovos</alimento>
+                        <alimento quantidade="1 fatia">Queijo</alimento>
+                        <alimento>Mamão</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>15-18</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="quinta-jantar" nome="Jantar" ordem="4" status="false">
+                    <alimentos>
+                        <alimento>Arroz</alimento>
+                        <alimento>Feijão</alimento>
+                        <alimento quantidade="80 g">Frango grelhado</alimento>
+                        <alimento>Salada</alimento>
+                        <alimento>Fruta</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>25</proteinaEstimadaGramas>
+                </refeicao>
+            </refeicoes>
+            <progresso>
+                <refeicoesConcluidas>0</refeicoesConcluidas>
+                <totalRefeicoes>4</totalRefeicoes>
+                <porcentagem>0</porcentagem>
+            </progresso>
+        </dia>
+
+        <dia nome="Sexta-feira" id="sexta" proteinaAproximadaDia="~85-90 g">
+            <refeicoes>
+                <refeicao id="sexta-cafe" nome="Café da manhã" ordem="1" status="false">
+                    <alimentos>
+                        <alimento quantidade="2">Pães</alimento>
+                        <alimento>Omelete de 2 ovos com 1 fatia de queijo</alimento>
+                        <alimento>Banana</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>18-20</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="sexta-almoco" nome="Almoço" ordem="2" status="false">
+                    <alimentos>
+                        <alimento>Arroz</alimento>
+                        <alimento>Feijão</alimento>
+                        <alimento quantidade="80 g">Carne bovina</alimento>
+                        <alimento>Legumes</alimento>
+                        <alimento>Azeite</alimento>
+                        <alimento>Fruta</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>25</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="sexta-lanche" nome="Lanche da tarde" ordem="3" status="false">
+                    <alimentos>
+                        <alimento>Tapioca</alimento>
+                        <alimento quantidade="2">Ovos mexidos</alimento>
+                        <alimento quantidade="1 fatia">Queijo</alimento>
+                        <alimento>Banana</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>15-18</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="sexta-jantar" nome="Jantar" ordem="4" status="false">
+                    <alimentos>
+                        <alimento>Arroz</alimento>
+                        <alimento>Feijão</alimento>
+                        <alimento quantidade="80 g">Frango desfiado</alimento>
+                        <alimento>Salada</alimento>
+                        <alimento>Fruta</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>25</proteinaEstimadaGramas>
+                </refeicao>
+            </refeicoes>
+            <progresso>
+                <refeicoesConcluidas>0</refeicoesConcluidas>
+                <totalRefeicoes>4</totalRefeicoes>
+                <porcentagem>0</porcentagem>
+            </progresso>
+        </dia>
+
+        <dia nome="Sábado" id="sabado" proteinaAproximadaDia="~85 g">
+            <refeicoes>
+                <refeicao id="sabado-cafe" nome="Café da manhã" ordem="1" status="false">
+                    <alimentos>
+                        <alimento quantidade="2">Pães</alimento>
+                        <alimento quantidade="2">Ovos mexidos</alimento>
+                        <alimento quantidade="1 fatia">Queijo</alimento>
+                        <alimento>Mamão</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>18-20</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="sabado-almoco" nome="Almoço" ordem="2" status="false">
+                    <alimentos>
+                        <alimento>Arroz</alimento>
+                        <alimento>Feijão</alimento>
+                        <alimento quantidade="80 g">Frango</alimento>
+                        <alimento>Salada</alimento>
+                        <alimento>Azeite</alimento>
+                        <alimento>Manga</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>25</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="sabado-lanche" nome="Lanche da tarde" ordem="3" status="false">
+                    <alimentos>
+                        <alimento>Sanduíche com pão</alimento>
+                        <alimento quantidade="50 g">Carne moída</alimento>
+                        <alimento quantidade="1 fatia">Queijo</alimento>
+                        <alimento>Fruta</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>15-18</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="sabado-jantar" nome="Jantar" ordem="4" status="false">
+                    <alimentos>
+                        <alimento>Macarrão</alimento>
+                        <alimento quantidade="80 g">Carne moída</alimento>
+                        <alimento>Salada</alimento>
+                        <alimento>Fruta</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>25</proteinaEstimadaGramas>
+                </refeicao>
+            </refeicoes>
+            <progresso>
+                <refeicoesConcluidas>0</refeicoesConcluidas>
+                <totalRefeicoes>4</totalRefeicoes>
+                <porcentagem>0</porcentagem>
+            </progresso>
+        </dia>
+
+        <dia nome="Domingo" id="domingo" proteinaAproximadaDia="~80-90 g">
+            <refeicoes>
+                <refeicao id="domingo-cafe" nome="Café da manhã" ordem="1" status="false">
+                    <alimentos>
+                        <alimento quantidade="2">Pães</alimento>
+                        <alimento quantidade="2">Ovos</alimento>
+                        <alimento quantidade="1 fatia">Queijo</alimento>
+                        <alimento>Banana</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>18-20</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="domingo-almoco" nome="Almoço" ordem="2" status="false">
+                    <alimentos>
+                        <alimento>Arroz</alimento>
+                        <alimento>Feijão</alimento>
+                        <alimento quantidade="80-100 g">Carne/frango assado</alimento>
+                        <alimento>Batata</alimento>
+                        <alimento>Salada</alimento>
+                        <alimento>Fruta</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>25</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="domingo-lanche" nome="Lanche da tarde" ordem="3" status="false">
+                    <alimentos>
+                        <alimento>Tapioca</alimento>
+                        <alimento quantidade="1 fatia">Queijo</alimento>
+                        <alimento quantidade="2">Ovos</alimento>
+                        <alimento>Banana</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>15-18</proteinaEstimadaGramas>
+                </refeicao>
+                <refeicao id="domingo-jantar" nome="Jantar" ordem="4" status="false">
+                    <alimentos>
+                        <alimento>Arroz</alimento>
+                        <alimento>Feijão</alimento>
+                        <alimento>Omelete de 2 ovos com queijo</alimento>
+                        <alimento>Salada</alimento>
+                    </alimentos>
+                    <proteinaEstimadaGramas>25</proteinaEstimadaGramas>
+                </refeicao>
+            </refeicoes>
+            <progresso>
+                <refeicoesConcluidas>0</refeicoesConcluidas>
+                <totalRefeicoes>4</totalRefeicoes>
+                <porcentagem>0</porcentagem>
+            </progresso>
+        </dia>
+
+    </semana>
+
+    <!-- ============================================================
+         PROGRESSO SEMANAL
+         totalRefeicoesSemana = 7 dias x 4 refeições = 28
+         A interface deve recalcular refeicoesConcluidasSemana
+         somando as refeições concluídas de todos os dias.
+         ============================================================ -->
+    <progressoSemanal>
+        <refeicoesConcluidasSemana>0</refeicoesConcluidasSemana>
+        <totalRefeicoesSemana>28</totalRefeicoesSemana>
+        <porcentagemSemana>0</porcentagemSemana>
+        <diasCompletos>0</diasCompletos>
+        <totalDias>7</totalDias>
+    </progressoSemanal>
+
+    <!-- ============================================================
+         SUBSTITUIÇÕES PERMITIDAS
+         Trocas simples que a Laís pode usar quando precisar.
+         ============================================================ -->
+    <substituicoes>
+        <categoria nome="Proteínas">
+            <troca de="80 g frango" por="80 g carne moída" />
+            <troca de="80 g carne" por="peixe" />
+            <troca de="frango desfiado" por="carne moída" />
+            <troca de="ovos + queijo" por="frango/carne" />
+        </categoria>
+        <categoria nome="Carboidratos">
+            <troca de="arroz" por="macarrão" />
+            <troca de="arroz" por="batata" />
+            <troca de="arroz" por="mandioca" />
+            <troca de="pão" por="tapioca" />
+        </categoria>
+        <categoria nome="Frutas">
+            <troca de="banana" por="mamão" />
+            <troca de="banana" por="manga" />
+            <troca de="laranja" por="maçã" />
+            <troca de="uva" por="outras frutas" />
+        </categoria>
+    </substituicoes>
+
+    <!-- ============================================================
+         MENSAGENS MOTIVACIONAIS
+         Organizadas por faixa de progresso para a interface
+         escolher uma (aleatória ou em sequência) conforme o
+         percentual concluído no dia.
+         ============================================================ -->
+    <mensagensMotivacionais>
+
+        <faixa progresso="0-24">
+            <mensagem id="m01">Vamos, minha farma ❤️</mensagem>
+            <mensagem id="m02">Um dia de cada vez. Tô com você.</mensagem>
+            <mensagem id="m03">Respira, vai com calma e faz o seu melhor. Confio em você.</mensagem>
+            <mensagem id="m04">Minha farma tá on! ❤️</mensagem>
+        </faixa>
+
+        <faixa progresso="25-49">
+            <mensagem id="m05">Mais uma refeição concluída. Tô orgulhoso de você ❤️</mensagem>
+            <mensagem id="m06">Vai no seu ritmo, minha farma. O importante é continuar.</mensagem>
+            <mensagem id="m07">Você consegue. Um pouquinho todos os dias.</mensagem>
+            <mensagem id="m08">Bora, minha farma! Você tá indo bem ❤️</mensagem>
+        </faixa>
+
+        <faixa progresso="50-74">
+            <mensagem id="m09">Metade do dia já é sua. Continua assim ❤️</mensagem>
+            <mensagem id="m10">Olha você cumprindo mais uma meta. Sabia que você conseguia.</mensagem>
+            <mensagem id="m11">Não precisa ser perfeito, só precisa continuar.</mensagem>
+            <mensagem id="m12">Eu sei que você consegue.</mensagem>
+        </faixa>
+
+        <faixa progresso="75-99">
+            <mensagem id="m13">Só falta mais uma! Tô aqui torcendo por você ❤️</mensagem>
+            <mensagem id="m14">Cuida de você, tá? Eu me importo muito com você.</mensagem>
+            <mensagem id="m15">Reta final do dia. Confio em você, minha farma.</mensagem>
+            <mensagem id="m16">Tá quase lá. Um pouquinho mais 💪</mensagem>
+        </faixa>
+
+        <faixa progresso="100">
+            <mensagem id="m17">VOCÊ CONSEGUIU, MINHA FARMA! ❤️</mensagem>
+            <mensagem id="m18">4 de 4! Missão cumprida. Tenho muito orgulho de você.</mensagem>
+            <mensagem id="m19">Hoje você cuidou de você. E isso me deixa muito feliz. ❤️</mensagem>
+            <mensagem id="m20">Meta do dia concluída! Sabia que você conseguia.</mensagem>
+        </faixa>
+
+    </mensagensMotivacionais>
+
+</planoAlimentar>
